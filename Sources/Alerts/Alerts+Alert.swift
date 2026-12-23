@@ -44,7 +44,8 @@ extension Alerts.Alert {
                 description = error.localizedDescription
             }
             let code = String(localized: LocalizedStringResource(
-                "Error code: \(String(nsError.code))",
+                "error.code",
+                defaultValue: "Error code: \(String(nsError.code))",
                 locale: locale,
                 bundle: .atURL(Bundle.module.bundleURL)
             ))
