@@ -8,10 +8,24 @@ public final class Alerts: Sendable {
     public static var warningButton: Alerts.Button = .ok
     public static var errorButton: Alerts.Button = .ok
     
-    public static var okButtonTitle: String = "Ok"
-    public static var cancelButtonTitle: String = "Cancel"
-    public static var dismissButtonTitle: String = "Dismiss"
-    
+    static var okTitleOverride: String?
+    public static var okButtonTitle: String {
+        get { ButtonTitle.ok.localized(in: .current) }
+        set { okTitleOverride = newValue }
+    }
+
+    static var cancelTitleOverride: String?
+    public static var cancelButtonTitle: String {
+        get { ButtonTitle.cancel.localized(in: .current) }
+        set { cancelTitleOverride = newValue }
+    }
+
+    static var dismissTitleOverride: String?
+    public static var dismissButtonTitle: String {
+        get { ButtonTitle.dismiss.localized(in: .current) }
+        set { dismissTitleOverride = newValue }
+    }
+
     public static var overrideFailureMessage: ((Error) -> String)?
     
     var alert: Alert?
@@ -32,7 +46,12 @@ public final class Alerts: Sendable {
         }
     }
     
-    public init() {}
+    let localeProvider: (@MainActor () -> Locale)?
+
+    /// Without an override, alerts use the presenting view's locale.
+    public init(locale: (@MainActor () -> Locale)? = nil) {
+        localeProvider = locale
+    }
 }
 
 extension Alerts {
