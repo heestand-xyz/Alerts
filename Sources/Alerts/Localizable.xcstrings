@@ -35,13 +35,13 @@
         }
       }
     },
-    "Ok" : {
+    "OK" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ok"
+            "value" : "OK"
           }
         },
         "ja" : {

@@ -8,9 +8,9 @@ extension Alerts {
 
         var id: String {
             switch self {
-            case .ok: "Ok"
-            case .cancel: "Cancel"
-            case .dismiss: "Dismiss"
+            case .ok: "ok"
+            case .cancel: "cancel"
+            case .dismiss: "dismiss"
             case .custom(let title): title
             }
         }
@@ -21,7 +21,7 @@ extension Alerts {
                 String(localized: LocalizedStringResource(key, locale: locale, bundle: .atURL(Bundle.module.bundleURL)))
             }
             switch self {
-            case .ok: return Alerts.okTitleOverride ?? localized("Ok")
+            case .ok: return Alerts.okTitleOverride ?? localized("OK")
             case .cancel: return Alerts.cancelTitleOverride ?? localized("Cancel")
             case .dismiss: return Alerts.dismissTitleOverride ?? localized("Dismiss")
             case .custom(let title): return title
@@ -80,7 +80,11 @@ extension Alerts {
 @MainActor
 extension Alerts.Button {
     
-    public static let ok = Alerts.Button(title: .ok, role: .cancel)
+    public static func ok(role: ButtonRole?) -> Alerts.Button {
+        Alerts.Button(title: .ok, role: role)
+    }
+
+    public static let ok = Alerts.Button.ok(role: .cancel)
     public static let cancel = Alerts.Button(title: .cancel, role: .cancel)
     public static let dismiss = Alerts.Button(title: .dismiss, role: .cancel)
 }
