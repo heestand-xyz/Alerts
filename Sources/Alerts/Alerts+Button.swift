@@ -84,7 +84,7 @@ extension Alerts.Button {
         Alerts.Button(title: .ok, role: role)
     }
 
-    public static let ok = Alerts.Button.ok(role: .cancel)
+    public static let ok = Alerts.Button(title: .ok, role: nil)
     public static let cancel = Alerts.Button(title: .cancel, role: .cancel)
     public static let dismiss = Alerts.Button(title: .dismiss, role: .cancel)
 }
@@ -94,7 +94,7 @@ extension Alerts.Button {
 @MainActor
 extension Alerts.ButtonInfo {
     
-    public static let ok = Alerts.ButtonInfo(title: .ok, role: .cancel)
+    public static let ok = Alerts.ButtonInfo(title: .ok, role: nil)
     public static let cancel = Alerts.ButtonInfo(title: .cancel, role: .cancel)
     public static let dismiss = Alerts.ButtonInfo(title: .dismiss, role: .cancel)
 }
